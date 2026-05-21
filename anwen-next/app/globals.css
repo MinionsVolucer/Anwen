@@ -823,19 +823,31 @@ p { max-width: 60ch; }
   :root { --space-xl: 5rem; --space-lg: 3rem; --gutter: 1.4rem; }
   .nav-inner { grid-template-columns: 1fr auto; }
   .nav-left { display: none; }
+  /* Menu mobile cobre viewport inteiro; header z:100 fica visivel por cima */
   .nav-right {
     position: fixed;
-    inset: 70px 0 0 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     background: var(--branco-perolado);
+    align-items: stretch;
     flex-direction: column;
     justify-content: flex-start;
-    padding: 3rem 2rem;
+    padding: 7rem 2rem 3rem;
     gap: 1.8rem;
     transform: translateY(-100%);
     transition: transform .5s ease;
-    border-top: 1px solid rgba(107, 79, 63, .08);
+    z-index: -1;
+    overflow-y: auto;
   }
   .nav-right.is-open { transform: translateY(0); }
+  .nav-right .nav-link {
+    font-size: 1.05rem;
+    padding-block: 1rem;
+    width: 100%;
+    text-align: left;
+  }
   .menu-toggle { display: block; }
   .hero { min-height: 90vh; padding-top: 90px; }
   .hero-scroll { display: none; }

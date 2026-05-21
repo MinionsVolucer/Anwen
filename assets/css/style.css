@@ -205,13 +205,20 @@ p { max-width: 60ch; }
 .nav-link:hover::after,
 .nav-link.is-active::after { transform: scaleX(1); transform-origin: left; }
 
+/* Wordmark: flex column + text-indent.
+   Cada linha tem text-indent igual ao seu próprio letter-spacing
+   para compensar o trailing. O flex column com align-items: center
+   garante que ANWEN e small fiquem visualmente alinhados. */
 .logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   font-family: var(--font-accent);
   font-size: 1.55rem;
   font-weight: 500;
   letter-spacing: .42em;
+  text-indent: .42em;
   color: var(--marrom-cacau);
-  padding-left: .42em;
   white-space: nowrap;
   line-height: 1;
 }
@@ -220,10 +227,10 @@ p { max-width: 60ch; }
   font-family: var(--font-body);
   font-size: .55rem;
   letter-spacing: .38em;
+  text-indent: .38em;
   font-weight: 300;
   color: var(--marrom-suave);
   margin-top: .35rem;
-  padding-left: .2em;
   text-transform: lowercase;
 }
 
@@ -622,10 +629,10 @@ p { max-width: 60ch; }
 }
 .footer-brand .logo {
   color: var(--branco-perolado);
-  padding-left: 0;
   font-size: 1.5rem;
+  align-items: flex-start; /* no footer, alinha à esquerda da coluna */
 }
-.footer-brand .logo small { color: rgba(251, 247, 242, .55); padding-left: 0; }
+.footer-brand .logo small { color: rgba(251, 247, 242, .55); }
 .footer-brand p {
   margin-top: 1.2rem;
   color: rgba(251, 247, 242, .7);

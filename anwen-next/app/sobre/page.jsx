@@ -109,7 +109,7 @@ export default function SobrePage() {
                     <path d="M14 20 L 18 24 L 26 14" />
                   </svg>
                 </div>
-                <h4 className="value-title italic">{title}</h4>
+                <h3 className="value-title italic">{title}</h3>
                 <p className="value-desc">{desc}</p>
               </div>
             ))}

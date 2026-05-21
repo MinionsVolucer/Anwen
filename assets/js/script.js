@@ -69,10 +69,20 @@
   /* -------- Header scroll state -------- */
   const header = document.querySelector('.site-header');
   if (header) {
-    const onScroll = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 30);
+    let scrolledNow = false;
+    let ticking = false;
+    const apply = () => {
+      const next = window.scrollY > 30;
+      if (next !== scrolledNow) {
+        scrolledNow = next;
+        header.classList.toggle('is-scrolled', next);
+      }
+      ticking = false;
     };
-    onScroll();
+    const onScroll = () => {
+      if (!ticking) { requestAnimationFrame(apply); ticking = true; }
+    };
+    apply();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
@@ -94,7 +104,9 @@
     );
   }
 
-  /* -------- Reveal on scroll -------- */
+  /* -------- Reveal on scroll --------
+     Batch DOM writes (classList.add) e adia a observação para o
+     próximo frame, evitando forced reflow ao misturar leitura/escrita. */
   const revealEls = document.querySelectorAll(
     '.section, .editorial, .product, .swatch, .diff-card, .value, .ig-grid figure, .faq-item'
   );
@@ -112,7 +124,9 @@
       },
       { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
     );
-    revealEls.forEach((el) => observer.observe(el));
+    requestAnimationFrame(() => {
+      revealEls.forEach((el) => observer.observe(el));
+    });
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }

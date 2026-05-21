@@ -36,7 +36,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4 className="eyebrow">Atelier</h4>
+            <h3 className="eyebrow">Atelier</h3>
             <ul>
               <li><TransitionLink href="/colecao">Coleção atual</TransitionLink></li>
               <li><TransitionLink href="/colecao">Vestidos</TransitionLink></li>
@@ -46,7 +46,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4 className="eyebrow">Anwen</h4>
+            <h3 className="eyebrow">Anwen</h3>
             <ul>
               <li><TransitionLink href="/sobre">Sobre</TransitionLink></li>
               <li><TransitionLink href="/sobre">Manifesto</TransitionLink></li>
@@ -56,7 +56,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4 className="eyebrow">Atendimento</h4>
+            <h3 className="eyebrow">Atendimento</h3>
             <ul>
               <li><TransitionLink href="/contato">Contato</TransitionLink></li>
               <li><TransitionLink href="/contato">Guia de medidas</TransitionLink></li>

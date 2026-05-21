@@ -188,7 +188,10 @@ p { max-width: 60ch; }
   text-transform: uppercase;
   color: var(--marrom-cacau);
   position: relative;
-  padding-block: .3rem;
+  /* Área de toque mínima de 24px de altura — combinado com o
+     gap horizontal de 2.4rem, atende o critério de touch target. */
+  padding-block: .65rem;
+  display: inline-block;
 }
 .nav-link::after {
   content: "";
@@ -236,25 +239,30 @@ p { max-width: 60ch; }
 
 .menu-toggle {
   display: none;
-  width: 28px;
-  height: 18px;
+  /* Tamanho mínimo de área de toque AAA: 48x48px.
+     Os spans (linhas) ficam dentro de uma "janela" central de 28x18px. */
+  width: 48px;
+  height: 48px;
+  padding: 15px 10px;
   position: relative;
+  background: none;
 }
 .menu-toggle span {
   display: block;
   position: absolute;
-  left: 0;
-  width: 100%;
+  left: 10px;
+  right: 10px;
+  width: auto;
   height: 1px;
   background: var(--marrom-cacau);
   transition: transform .3s ease, opacity .3s ease;
 }
-.menu-toggle span:nth-child(1) { top: 0; }
+.menu-toggle span:nth-child(1) { top: 15px; }
 .menu-toggle span:nth-child(2) { top: 50%; }
-.menu-toggle span:nth-child(3) { bottom: 0; }
+.menu-toggle span:nth-child(3) { bottom: 15px; }
 .menu-toggle.is-open span:nth-child(1) { top: 50%; transform: rotate(45deg); }
 .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
-.menu-toggle.is-open span:nth-child(3) { bottom: 50%; transform: rotate(-45deg); }
+.menu-toggle.is-open span:nth-child(3) { bottom: 50%; top: auto; transform: rotate(-45deg); }
 
 /* -------- Hero -------- */
 .hero {
@@ -619,7 +627,7 @@ p { max-width: 60ch; }
   margin-bottom: 1.2rem;
   letter-spacing: .15em;
 }
-.site-footer .eyebrow { color: rgba(251, 247, 242, .6); }
+.site-footer .eyebrow { color: rgba(251, 247, 242, .85); }
 
 .footer-grid {
   display: grid;
@@ -632,10 +640,10 @@ p { max-width: 60ch; }
   font-size: 1.5rem;
   align-items: flex-start; /* no footer, alinha à esquerda da coluna */
 }
-.footer-brand .logo small { color: rgba(251, 247, 242, .55); }
+.footer-brand .logo small { color: rgba(251, 247, 242, .9); }
 .footer-brand p {
   margin-top: 1.2rem;
-  color: rgba(251, 247, 242, .7);
+  color: var(--creme-perola);
   font-size: .92rem;
   max-width: 32ch;
 }
@@ -643,7 +651,7 @@ p { max-width: 60ch; }
   margin-bottom: .8rem;
   font-size: .9rem;
 }
-.footer-col ul li a { color: rgba(251, 247, 242, .75); }
+.footer-col ul li a { color: var(--creme-perola); }
 .footer-col ul li a:hover { color: var(--branco-perolado); opacity: 1; }
 
 .footer-social {
@@ -672,7 +680,7 @@ p { max-width: 60ch; }
   font-size: var(--fs-micro);
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: rgba(251, 247, 242, .55);
+  color: var(--creme-perola);
   flex-wrap: wrap;
   gap: 1rem;
 }

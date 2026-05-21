@@ -18,9 +18,9 @@
   --marrom-suave:   #8C7466;
 
   /* Tipografia */
-  --font-display: "Playfair Display", "Saol Display", "Times New Roman", serif;
-  --font-body:    "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-accent:  "Playfair Display", serif;
+  --font-display: "Sora", "Helvetica Neue", Arial, sans-serif;
+  --font-body:    "Sora", "Helvetica Neue", Arial, sans-serif;
+  --font-accent:  "Sora", "Helvetica Neue", Arial, sans-serif;
 
   /* Escalas */
   --fs-hero:    clamp(3.2rem, 9vw, 7.5rem);

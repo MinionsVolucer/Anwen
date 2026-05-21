@@ -7,29 +7,25 @@
   'use strict';
 
   /* -------- Page transition (cortina creme) --------
-     Base CSS: cortina escondida em translateY(-101%).
-     HTML inicia com .is-active (cobrindo). JS remove para revelar.
-     Em click de link interno: re-adiciona .is-active e navega após .85s. */
+     Estrategia: cortina NAO aparece no load inicial (LCP rapido).
+     Apenas em navegacao entre paginas:
+     1. Click em link -> adiciona html.cortina-active (cortina desce)
+     2. Set sessionStorage flag, navega apos .9s
+     3. Inline script no <head> da pagina destino le a flag e
+        adiciona html.cortina-active SINCRONAMENTE antes do paint
+     4. JS deferido remove a classe -> cortina retrai */
+  const NAV_FLAG = 'anwen:nav';
   const curtain = document.querySelector('.page-transition');
-  const pageContent = document.querySelector('.page-content');
+  const html = document.documentElement;
 
-  const revealPage = () => {
-    if (pageContent) pageContent.classList.add('is-loaded');
-    if (curtain) {
-      // Dois RAFs garantem que o browser commitou o estado inicial
-      // antes da mudança que dispara a transição.
+  // Se o head ja adicionou .cortina-active (vindo de navegacao),
+  // retrai a cortina apos o primeiro paint.
+  if (html.classList.contains('cortina-active')) {
+    requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          curtain.classList.remove('is-active');
-        });
+        html.classList.remove('cortina-active');
       });
-    }
-  };
-
-  if (document.readyState === 'loading') {
-    window.addEventListener('DOMContentLoaded', () => setTimeout(revealPage, 60));
-  } else {
-    setTimeout(revealPage, 60);
+    });
   }
 
   const isInternalNav = (a) => {
@@ -52,38 +48,36 @@
     e.preventDefault();
     const href = a.href;
 
-    if (curtain) curtain.classList.add('is-active');
-    if (pageContent) pageContent.classList.remove('is-loaded');
+    try { sessionStorage.setItem(NAV_FLAG, '1'); } catch (_) {}
+    html.classList.add('cortina-active');
 
-    setTimeout(() => { window.location.href = href; }, 850);
+    setTimeout(() => { window.location.href = href; }, 900);
   });
 
-  // bfcache (botão voltar): garantir que a cortina não fique grudada
+  // bfcache (botão voltar): limpa estado da cortina
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) {
-      if (curtain) curtain.classList.remove('is-active');
-      if (pageContent) pageContent.classList.add('is-loaded');
+      html.classList.remove('cortina-active');
+      try { sessionStorage.removeItem(NAV_FLAG); } catch (_) {}
     }
   });
 
-  /* -------- Header scroll state -------- */
+  /* -------- Header scroll state --------
+     Usa IntersectionObserver com um sentinel invisivel no topo do body.
+     Quando o sentinel sai do viewport, o header esta scrollado.
+     Zero leitura de scrollY -> zero forced reflow. */
   const header = document.querySelector('.site-header');
-  if (header) {
-    let scrolledNow = false;
-    let ticking = false;
-    const apply = () => {
-      const next = window.scrollY > 30;
-      if (next !== scrolledNow) {
-        scrolledNow = next;
-        header.classList.toggle('is-scrolled', next);
-      }
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) { requestAnimationFrame(apply); ticking = true; }
-    };
-    apply();
-    window.addEventListener('scroll', onScroll, { passive: true });
+  if (header && 'IntersectionObserver' in window) {
+    const sentinel = document.createElement('div');
+    sentinel.setAttribute('aria-hidden', 'true');
+    sentinel.style.cssText =
+      'position:absolute;top:0;left:0;width:1px;height:30px;pointer-events:none;visibility:hidden;';
+    document.body.prepend(sentinel);
+    const io = new IntersectionObserver(
+      ([entry]) => header.classList.toggle('is-scrolled', !entry.isIntersecting),
+      { threshold: 0 }
+    );
+    io.observe(sentinel);
   }
 
   /* -------- Mobile menu -------- */

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 const REVEAL_SELECTOR =
@@ -8,19 +8,24 @@ const REVEAL_SELECTOR =
 
 export default function PageTransition() {
   const pathname = usePathname();
+  const isFirstMount = useRef(true);
 
   useEffect(() => {
-    const pageContent = document.querySelector('.page-content');
     const curtain = document.querySelector('.page-transition');
 
-    // Revela o conteúdo e sobe a cortina (dois RAFs para garantir
-    // que o browser commitou o estado inicial antes da transição).
-    requestAnimationFrame(() => {
+    // No primeiro mount NAO mexe na cortina — ela ja comeca off-screen
+    // pela CSS default. Isso garante LCP rapido no load inicial.
+    // Em navegacoes subsequentes (TransitionLink ja adicionou .is-active),
+    // a cortina e retraida apos dois RAFs.
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+    } else if (curtain) {
       requestAnimationFrame(() => {
-        if (pageContent) pageContent.classList.add('is-loaded');
-        if (curtain) curtain.classList.remove('is-active');
+        requestAnimationFrame(() => {
+          curtain.classList.remove('is-active');
+        });
       });
-    });
+    }
 
     // Scroll para o topo em troca de rota
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
@@ -42,7 +47,9 @@ export default function PageTransition() {
         },
         { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
       );
-      els.forEach((el) => observer.observe(el));
+      requestAnimationFrame(() => {
+        els.forEach((el) => observer.observe(el));
+      });
     } else {
       els.forEach((el) => el.classList.add('is-visible'));
     }
@@ -57,9 +64,7 @@ export default function PageTransition() {
     const handler = (e) => {
       if (e.persisted) {
         const curtain = document.querySelector('.page-transition');
-        const pageContent = document.querySelector('.page-content');
         if (curtain) curtain.classList.remove('is-active');
-        if (pageContent) pageContent.classList.add('is-loaded');
       }
     };
     window.addEventListener('pageshow', handler);
@@ -67,7 +72,7 @@ export default function PageTransition() {
   }, []);
 
   return (
-    <div className="page-transition is-active" aria-hidden="true">
+    <div className="page-transition" aria-hidden="true">
       <span className="page-transition-logo">ANWEN</span>
     </div>
   );

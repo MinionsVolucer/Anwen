@@ -793,8 +793,8 @@ p { max-width: 60ch; }
 }
 .page-transition.is-active .page-transition-logo { opacity: 1; }
 
-.page-content { opacity: 0; }
-.page-content.is-loaded { opacity: 1; transition: opacity 1s ease .2s; }
+/* Sem fade-in inicial: melhora LCP. A cortina cuida da transicao. */
+.page-content { opacity: 1; }
 
 /* -------- Animations -------- */
 @keyframes fadeUp {

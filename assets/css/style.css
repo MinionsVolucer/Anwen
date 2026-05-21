@@ -912,7 +912,8 @@ p { max-width: 60ch; }
   will-change: transform;
 }
 
-.page-transition.is-active {
+.page-transition.is-active,
+html.cortina-active .page-transition {
   pointer-events: all;
   transform: translateY(0);
 }
@@ -943,20 +944,14 @@ p { max-width: 60ch; }
   padding-left: .42em;
 }
 
-.page-transition.is-active .page-transition-logo {
+.page-transition.is-active .page-transition-logo,
+html.cortina-active .page-transition-logo {
   opacity: 1;
 }
 
-/* -------- Entrance fade do body --------
-   IMPORTANTE: nunca aplicar transform/filter/perspective aqui — quebra
-   o position: fixed do .site-header (cria novo containing block). */
-.page-content {
-  opacity: 0;
-}
-.page-content.is-loaded {
-  opacity: 1;
-  transition: opacity 1s ease .2s;
-}
+/* Wrapper sem fade — conteudo visivel imediatamente para melhor LCP.
+   A "chegada" e feita apenas pela cortina em navegacoes subsequentes. */
+.page-content { opacity: 1; }
 
 /* -------- Animations -------- */
 @keyframes fadeUp {

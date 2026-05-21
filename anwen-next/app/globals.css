@@ -821,9 +821,13 @@ p { max-width: 60ch; }
 }
 @media (max-width: 720px) {
   :root { --space-xl: 5rem; --space-lg: 3rem; --gutter: 1.4rem; }
-  .nav-inner { grid-template-columns: 1fr auto; }
+  /* Mobile nav: 1 coluna centralizada (logo). Hamburger absoluta a direita. */
+  .nav-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    position: relative;
+  }
   .nav-left { display: none; }
-  /* Menu mobile cobre viewport inteiro; header z:100 fica visivel por cima */
   .nav-right {
     position: fixed;
     top: 0;
@@ -834,8 +838,8 @@ p { max-width: 60ch; }
     align-items: stretch;
     flex-direction: column;
     justify-content: flex-start;
-    padding: 7rem 2rem 3rem;
-    gap: 1.8rem;
+    padding: 5.5rem 2rem 2rem;
+    gap: .4rem;
     transform: translateY(-100%);
     transition: transform .5s ease;
     z-index: -1;
@@ -843,12 +847,19 @@ p { max-width: 60ch; }
   }
   .nav-right.is-open { transform: translateY(0); }
   .nav-right .nav-link {
-    font-size: 1.05rem;
-    padding-block: 1rem;
+    font-size: 1.15rem;
+    padding-block: .85rem;
     width: 100%;
     text-align: left;
+    letter-spacing: .18em;
   }
-  .menu-toggle { display: block; }
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
   .hero { min-height: 90vh; padding-top: 90px; }
   .hero-scroll { display: none; }
   .footer-grid { grid-template-columns: 1fr; }

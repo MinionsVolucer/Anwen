@@ -987,11 +987,17 @@ html.cortina-active .page-transition-logo {
 @media (max-width: 720px) {
   :root { --space-xl: 5rem; --space-lg: 3rem; --gutter: 1.4rem; }
 
-  .nav-inner { grid-template-columns: 1fr auto; }
+  /* Mobile nav: 1 unica coluna centralizada (logo). Hamburger
+     posicionada absolutamente a direita para nao desbalancear o centro. */
+  .nav-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    position: relative;
+  }
   .nav-left { display: none; }
-  /* Menu mobile: cobre VIEWPORT INTEIRO (top:0 ate bottom:0) com fundo
-     solido, e padding-top empurra os itens pra baixo do header.
-     Header tem z-index 100 e fica sempre visivel por cima. */
+  /* Menu mobile cobre o viewport inteiro com fundo solido.
+     padding-top empurra items pra baixo do header.
+     Header z:100 e hamburger ficam visiveis por cima (z:-1 do menu). */
   .nav-right {
     position: fixed;
     top: 0;
@@ -1002,22 +1008,28 @@ html.cortina-active .page-transition-logo {
     align-items: stretch;
     flex-direction: column;
     justify-content: flex-start;
-    padding: 7rem 2rem 3rem;
-    gap: 1.8rem;
+    padding: 5.5rem 2rem 2rem;
+    gap: .4rem;
     transform: translateY(-100%);
     transition: transform .5s ease;
     z-index: -1;
     overflow-y: auto;
   }
   .nav-right.is-open { transform: translateY(0); }
-  /* Items do menu mobile: tamanho confortavel pra tocar */
   .nav-right .nav-link {
-    font-size: 1.05rem;
-    padding-block: 1rem;
+    font-size: 1.15rem;
+    padding-block: .85rem;
     width: 100%;
     text-align: left;
+    letter-spacing: .18em;
   }
-  .menu-toggle { display: block; justify-self: end; }
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
 
   .hero { min-height: 90vh; padding-top: 90px; }
   .hero-scroll { display: none; }

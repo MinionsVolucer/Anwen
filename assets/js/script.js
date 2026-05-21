@@ -80,22 +80,33 @@
     io.observe(sentinel);
   }
 
-  /* -------- Mobile menu -------- */
-  const toggle = document.querySelector('.menu-toggle');
-  const navRight = document.querySelector('.nav-right');
-  if (toggle && navRight) {
-    toggle.addEventListener('click', () => {
-      toggle.classList.toggle('is-open');
-      navRight.classList.toggle('is-open');
-      document.body.style.overflow = navRight.classList.contains('is-open') ? 'hidden' : '';
+  /* -------- Mobile menu (overlay dedicado) -------- */
+  const mToggle = document.querySelector('.menu-toggle');
+  const mMenu = document.querySelector('.mobile-menu');
+  const mClose = document.querySelector('.mobile-menu-close');
+
+  if (mToggle && mMenu) {
+    const open = () => {
+      mToggle.classList.add('is-open');
+      mMenu.classList.add('is-open');
+      mMenu.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('menu-open');
+    };
+    const close = () => {
+      mToggle.classList.remove('is-open');
+      mMenu.classList.remove('is-open');
+      mMenu.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('menu-open');
+    };
+    mToggle.addEventListener('click', () => {
+      mMenu.classList.contains('is-open') ? close() : open();
     });
-    navRight.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => {
-        toggle.classList.remove('is-open');
-        navRight.classList.remove('is-open');
-        document.body.style.overflow = '';
-      })
-    );
+    if (mClose) mClose.addEventListener('click', close);
+    mMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+    // Esc fecha
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mMenu.classList.contains('is-open')) close();
+    });
   }
 
   /* -------- Reveal on scroll --------

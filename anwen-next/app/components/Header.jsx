@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import TransitionLink from './TransitionLink';
+import MobileMenu from './MobileMenu';
 
 export default function Header() {
   const pathname = usePathname();
@@ -16,66 +17,64 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-  }, [menuOpen]);
-
   const isActive = (href) => pathname === href;
 
   return (
-    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-      <nav className="nav-inner" aria-label="Principal">
-        <div className="nav-left">
-          <TransitionLink href="/" className={`nav-link${isActive('/') ? ' is-active' : ''}`}>
-            Início
-          </TransitionLink>
-          <TransitionLink
-            href="/colecao"
-            className={`nav-link${isActive('/colecao') ? ' is-active' : ''}`}
-          >
-            Coleção
-          </TransitionLink>
-          <TransitionLink
-            href="/sobre"
-            className={`nav-link${isActive('/sobre') ? ' is-active' : ''}`}
-          >
-            Sobre
-          </TransitionLink>
-        </div>
+    <>
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+        <nav className="nav-inner" aria-label="Principal">
+          <div className="nav-left">
+            <TransitionLink href="/" className={`nav-link${isActive('/') ? ' is-active' : ''}`}>
+              Início
+            </TransitionLink>
+            <TransitionLink
+              href="/colecao"
+              className={`nav-link${isActive('/colecao') ? ' is-active' : ''}`}
+            >
+              Coleção
+            </TransitionLink>
+            <TransitionLink
+              href="/sobre"
+              className={`nav-link${isActive('/sobre') ? ' is-active' : ''}`}
+            >
+              Sobre
+            </TransitionLink>
+          </div>
 
-        <TransitionLink href="/" className="logo" aria-label="Anwen — voltar à home">
-          ANWEN
-          <small>quietly feminine</small>
-        </TransitionLink>
-
-        <div className={`nav-right${menuOpen ? ' is-open' : ''}`}>
-          <TransitionLink href="/colecao" className="nav-link">
-            Lookbook
+          <TransitionLink href="/" className="logo" aria-label="Anwen — voltar à home">
+            ANWEN
+            <small>quietly feminine</small>
           </TransitionLink>
-          <TransitionLink
-            href="/contato"
-            className={`nav-link${isActive('/contato') ? ' is-active' : ''}`}
+
+          <div className="nav-right">
+            <TransitionLink href="/colecao" className="nav-link">
+              Lookbook
+            </TransitionLink>
+            <TransitionLink
+              href="/contato"
+              className={`nav-link${isActive('/contato') ? ' is-active' : ''}`}
+            >
+              Contato
+            </TransitionLink>
+            <a href="/#newsletter" className="nav-link">
+              Atelier
+            </a>
+          </div>
+
+          <button
+            className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
+            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobileMenu"
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
           >
-            Contato
-          </TransitionLink>
-          <a href="/#newsletter" className="nav-link" onClick={() => setMenuOpen(false)}>
-            Atelier
-          </a>
-        </div>
+            <span></span><span></span><span></span>
+          </button>
+        </nav>
+      </header>
 
-        <button
-          className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
-          aria-label="Abrir menu"
-          type="button"
-          onClick={() => setMenuOpen((v) => !v)}
-        >
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
-    </header>
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+    </>
   );
 }

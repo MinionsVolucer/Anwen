@@ -751,6 +751,128 @@ p { max-width: 60ch; }
 .faq-item.is-open .faq-a { max-height: 400px; padding-bottom: 1.6rem; }
 .faq-a p { color: var(--marrom-suave); font-size: .98rem; }
 
+/* ============================================================
+   MOBILE MENU — overlay dedicado (fora do .site-header).
+   z-index alto (150) cobre toda a pagina, inclusive o header.
+   ============================================================ */
+.mobile-menu { display: none; }
+
+@media (max-width: 720px) {
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--branco-perolado);
+    z-index: 150;
+    padding: 5rem 2rem 3rem;
+    gap: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s;
+  }
+  .mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity .4s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility 0s linear;
+  }
+  .mobile-menu-close {
+    position: absolute;
+    top: 1.4rem;
+    right: 1.4rem;
+    width: 48px;
+    height: 48px;
+    padding: 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--marrom-cacau);
+  }
+  .mobile-menu-close::before,
+  .mobile-menu-close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    right: 14px;
+    height: 1px;
+    background: var(--marrom-cacau);
+  }
+  .mobile-menu-close::before { transform: rotate(45deg); }
+  .mobile-menu-close::after  { transform: rotate(-45deg); }
+
+  .mobile-menu-eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--fs-micro);
+    letter-spacing: .4em;
+    text-transform: uppercase;
+    color: var(--marrom-suave);
+    margin-bottom: .5rem;
+  }
+  .mobile-menu-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.4rem;
+    margin: 1rem 0 2rem;
+  }
+  .mobile-menu-link {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+    font-weight: 400;
+    letter-spacing: -.005em;
+    color: var(--marrom-cacau);
+    text-decoration: none;
+    line-height: 1.1;
+    padding: .35rem 1rem;
+    transition: opacity .3s ease;
+    opacity: .85;
+  }
+  .mobile-menu-link:hover,
+  .mobile-menu-link.is-active {
+    opacity: 1;
+    font-style: italic;
+  }
+  .mobile-menu-tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--marrom-suave);
+    margin-top: 1rem;
+  }
+  .mobile-menu-social {
+    display: flex;
+    gap: 1.4rem;
+    margin-top: 2rem;
+  }
+  .mobile-menu-social a {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(107, 79, 63, .25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--marrom-cacau);
+    transition: all .3s ease;
+  }
+  .mobile-menu-social a:hover {
+    background: var(--marrom-cacau);
+    color: var(--branco-perolado);
+    opacity: 1;
+  }
+  .mobile-menu-social svg { width: 16px; height: 16px; }
+
+  body.menu-open { overflow: hidden; }
+}
+
 /* -------- Page transition (cortina) -------- */
 .page-transition {
   position: fixed;
@@ -821,38 +943,14 @@ p { max-width: 60ch; }
 }
 @media (max-width: 720px) {
   :root { --space-xl: 5rem; --space-lg: 3rem; --gutter: 1.4rem; }
-  /* Mobile nav: 1 coluna centralizada (logo). Hamburger absoluta a direita. */
+  /* Mobile: nav-inner em coluna unica centralizada. Hamburger absoluta a direita. */
   .nav-inner {
     grid-template-columns: 1fr;
     justify-items: center;
     position: relative;
   }
-  .nav-left { display: none; }
-  .nav-right {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--branco-perolado);
-    align-items: stretch;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 5.5rem 2rem 2rem;
-    gap: .4rem;
-    transform: translateY(-100%);
-    transition: transform .5s ease;
-    z-index: -1;
-    overflow-y: auto;
-  }
-  .nav-right.is-open { transform: translateY(0); }
-  .nav-right .nav-link {
-    font-size: 1.15rem;
-    padding-block: .85rem;
-    width: 100%;
-    text-align: left;
-    letter-spacing: .18em;
-  }
+  .nav-left,
+  .nav-right { display: none !important; } /* desktop nav escondida no mobile */
   .menu-toggle {
     display: block;
     position: absolute;

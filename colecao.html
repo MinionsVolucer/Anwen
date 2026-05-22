@@ -261,6 +261,44 @@
     </div>
   </div>
 
+  <script src="assets/js/products.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
   <script src="assets/js/script.js" defer></script>
+
+  <!-- E-commerce: links de produto + quick-add -->
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function () {
+      var cat = window.AnwenCatalog;
+      var cart = window.AnwenCart;
+      if (!cat) return;
+
+      // Mapeia produto pelo nome dentro do card (.product-name) e atualiza href + quick-add
+      document.querySelectorAll('.product').forEach(function (card) {
+        var nameEl = card.querySelector('.product-name');
+        if (!nameEl) return;
+        var name = nameEl.textContent.trim();
+        var p = cat.products.find(function (x) { return x.name === name; });
+        if (!p) return;
+
+        if (card.tagName === 'A') card.setAttribute('href', 'produto.html?slug=' + p.slug);
+
+        // injeta botão quick-add se ainda não houver
+        var figure = card.querySelector('.product-figure');
+        if (figure && !figure.querySelector('.product-quickadd')) {
+          var qa = document.createElement('button');
+          qa.type = 'button';
+          qa.className = 'product-quickadd';
+          qa.textContent = '+ adicionar';
+          qa.dataset.slug = p.slug;
+          qa.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            cart.add(p.slug, p.sizes[0], 1);
+          });
+          figure.appendChild(qa);
+        }
+      });
+    });
+  </script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 import TransitionLink from './components/TransitionLink';
 import ProductCard from './components/ProductCard';
 import NewsletterForm from './components/NewsletterForm';
+import { findBySlug } from './lib/products';
 
 const SWATCHES = [
   { name: 'Rosé Champagne', hex: '#E8C5B4' },
@@ -11,12 +12,8 @@ const SWATCHES = [
   { name: 'Champagne', hex: '#D4B89A' },
 ];
 
-const FEATURED = [
-  { name: 'Liz', meta: 'Camisa em linho belga', price: 'R$ 890', tag: 'Novo', shape: 'shirt', gradient: ['#F2D7D5', '#E8C5B4'] },
-  { name: 'Olívia', meta: 'Slip dress em cetim de seda', price: 'R$ 1.290', shape: 'dress', gradient: ['#F5EDE2', '#D9C5AE'] },
-  { name: 'Margot', meta: 'Blazer oversized · alfaiataria', price: 'R$ 1.890', tag: 'Edição limitada', shape: 'blazer', gradient: ['#F3D1BE', '#D4B89A'] },
-  { name: 'Aurora', meta: 'Vestido midi de tricoline', price: 'R$ 990', shape: 'midi', gradient: ['#E4D3C3', '#F2D7D5'] },
-];
+const FEATURED_SLUGS = ['olivia', 'liz', 'margot', 'aurora'];
+const FEATURED = FEATURED_SLUGS.map(findBySlug).filter(Boolean);
 
 export default function HomePage() {
   return (
@@ -57,8 +54,8 @@ export default function HomePage() {
         </div>
 
         <div className="products">
-          {FEATURED.map((p, i) => (
-            <ProductCard key={p.name} {...p} gradId={`home-${i}`} />
+          {FEATURED.map((p) => (
+            <ProductCard key={p.slug} product={p} gradId={`home-${p.slug}`} />
           ))}
         </div>
 

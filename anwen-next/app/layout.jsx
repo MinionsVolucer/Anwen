@@ -1,21 +1,15 @@
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Sora } from 'next/font/google';
 import './globals.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import PageTransition from './components/PageTransition';
+import CartDrawer from './components/CartDrawer';
+import { CartProvider } from './lib/cart-context';
 
-const inter = Inter({
+const sora = Sora({
   subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-playfair',
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-sora',
   display: 'swap',
 });
 
@@ -36,14 +30,17 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="pt-BR" className={sora.variable} suppressHydrationWarning>
       <body>
-        <PageTransition />
-        <div className="page-content">
-          <Header />
-          <main>{children}</main>
-          <Footer />
-        </div>
+        <CartProvider>
+          <PageTransition />
+          <div className="page-content">
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </div>
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import TransitionLink from './TransitionLink';
 import MobileMenu from './MobileMenu';
+import CartToggle from './CartToggle';
 
 export default function Header() {
   const pathname = usePathname();
@@ -59,8 +60,10 @@ export default function Header() {
             <a href="/#newsletter" className="nav-link">
               Atelier
             </a>
+            <CartToggle />
           </div>
 
+          <CartToggle className="cart-toggle-mobile" />
           <button
             className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
             aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}

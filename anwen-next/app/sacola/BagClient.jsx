@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCart } from '../lib/cart-context';
-import { findBySlug, formatPrice, productSVG } from '../lib/products';
+import { findBySlug, formatPrice, productImage } from '../lib/products';
 
 const SHIPPING_COST = 39;
 
@@ -17,9 +17,7 @@ export default function BagClient() {
   if (cart.items.length === 0) {
     return (
       <div className="bag-empty">
-        <h2>
-          Sua sacola está <em>vazia.</em>
-        </h2>
+        <h2>Sua sacola está vazia.</h2>
         <p>
           Comece pela coleção atual — peças que conversam entre si, em tecidos nobres.
         </p>
@@ -45,11 +43,9 @@ export default function BagClient() {
           const lineTotal = p.price * it.qty;
           return (
             <div className="bag-row" key={`${it.slug}-${it.size}`}>
-              <Link
-                href={`/produto/${p.slug}`}
-                className="bag-row-thumb"
-                dangerouslySetInnerHTML={{ __html: productSVG(p, { gid: `bag-${p.slug}` }) }}
-              />
+              <Link href={`/produto/${p.slug}`} className="bag-row-thumb">
+                <img src={productImage(p, 'bag')} alt={p.name} loading="lazy" />
+              </Link>
               <div className="bag-row-info">
                 <Link href={`/produto/${p.slug}`} className="bag-row-name">
                   {p.name}

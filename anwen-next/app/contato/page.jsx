@@ -13,9 +13,7 @@ export default function ContatoPage() {
       <section className="page-header">
         <div className="container">
           <span className="eyebrow">Atendimento</span>
-          <h1>
-            <em>Falar é</em> também um gesto.
-          </h1>
+          <h1>Falar é também um gesto.</h1>
           <p>
             Estamos por aqui para responder, sugerir, ajustar — com o cuidado que toda boa conversa
             merece.
@@ -27,9 +25,7 @@ export default function ContatoPage() {
         <div className="contact-grid">
           <div className="contact-info">
             <span className="eyebrow">Como podemos ajudar</span>
-            <h2 style={{ marginTop: '1rem' }}>
-              <em>Escreva</em> com tempo.
-            </h2>
+            <h2 style={{ marginTop: '1rem' }}>Escreva com tempo.</h2>
             <p>
               Respondemos em até 24 horas em dias úteis. Para dúvidas urgentes sobre pedido, prefira
               o WhatsApp.
@@ -73,9 +69,7 @@ export default function ContatoPage() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Perguntas frequentes</span>
-            <h2>
-              <em>O que</em> você quer saber.
-            </h2>
+            <h2>O que você quer saber.</h2>
           </div>
           <FAQ />
         </div>

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import ProductCard from '../../components/ProductCard';
 import { useCart } from '../../lib/cart-context';
-import { formatPrice, productSVG } from '../../lib/products';
+import { formatPrice, productImage } from '../../lib/products';
 
 const SIZE_GUIDE_TEXT =
   'Guia de medidas Anwen\n\n' +
@@ -19,32 +19,35 @@ export default function ProductDetail({ product, related }) {
   const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
   const [activeThumb, setActiveThumb] = useState(0);
 
-  const mainSVG = productSVG(product, { gid: 'pdp-main' });
-  const thumbs = [
-    productSVG(product, { gid: 'pdp-t1' }),
-    productSVG(product, { gid: 'pdp-t2' }),
-    productSVG(product, { gid: 'pdp-t3' }),
-  ];
+  const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
+  const mainUrl = gallery[activeThumb] || gallery[0];
 
   return (
     <>
       <section className="pdp container">
         <div className="pdp-grid">
           <div className="pdp-gallery">
-            <div
-              className="pdp-gallery-main"
-              dangerouslySetInnerHTML={{ __html: mainSVG }}
-            />
+            <div className="pdp-gallery-main">
+              <img
+                src={productImage(mainUrl, 'pdp')}
+                alt={`${product.name} — ${product.meta}`}
+              />
+            </div>
             <div className="pdp-gallery-thumbs">
-              {thumbs.map((t, i) => (
+              {gallery.map((url, i) => (
                 <button
                   type="button"
                   key={i}
                   className={`thumb${activeThumb === i ? ' is-active' : ''}`}
                   onClick={() => setActiveThumb(i)}
                   aria-label={`Imagem ${i + 1}`}
-                  dangerouslySetInnerHTML={{ __html: t }}
-                />
+                >
+                  <img
+                    src={productImage(url, 'thumb')}
+                    alt=""
+                    loading="lazy"
+                  />
+                </button>
               ))}
             </div>
           </div>
@@ -129,12 +132,10 @@ export default function ProductDetail({ product, related }) {
 
       <section className="section related">
         <div className="container">
-          <h2 className="related-title">
-            <em>Você também</em> pode gostar.
-          </h2>
+          <h2 className="related-title">Você também pode gostar.</h2>
           <div className="products">
             {related.map((p) => (
-              <ProductCard key={p.slug} product={p} gradId={`rel-${p.slug}`} />
+              <ProductCard key={p.slug} product={p} />
             ))}
           </div>
         </div>

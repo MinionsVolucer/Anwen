@@ -1,21 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { formatPrice, productSVG } from '../lib/products';
+import { formatPrice, productImage } from '../lib/products';
 import { useCart } from '../lib/cart-context';
 
-export default function ProductCard({ product, gradId }) {
+export default function ProductCard({ product }) {
   const cart = useCart();
-  const svg = productSVG(product, { gid: gradId || 'card' });
 
   return (
     <Link href={`/produto/${product.slug}`} className="product" data-category={product.category}>
       <div className="product-figure">
         {product.tag && <span className="product-tag">{product.tag}</span>}
-        <span
-          className="product-figure-svg"
-          aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: svg }}
+        <img
+          src={productImage(product, 'card')}
+          alt={`${product.name} — ${product.meta}`}
+          loading="lazy"
+          className="product-figure-img"
         />
         <button
           type="button"

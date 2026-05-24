@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useCart } from '../lib/cart-context';
-import { findBySlug, formatPrice, productSVG } from '../lib/products';
+import { findBySlug, formatPrice, productImage } from '../lib/products';
 
 const SHIPPING_COST = 39;
 
@@ -20,9 +20,7 @@ export default function CheckoutClient() {
   if (cart.items.length === 0) {
     return (
       <div className="bag-empty">
-        <h2>
-          Sua sacola está <em>vazia.</em>
-        </h2>
+        <h2>Sua sacola está vazia.</h2>
         <p>Adicione peças à sacola antes de finalizar o pedido.</p>
         <Link href="/colecao" className="btn btn--solid">
           Explorar coleção
@@ -225,12 +223,9 @@ export default function CheckoutClient() {
             if (!p) return null;
             return (
               <div className="checkout-item" key={`${it.slug}-${it.size}`}>
-                <div
-                  className="checkout-item-thumb"
-                  dangerouslySetInnerHTML={{
-                    __html: productSVG(p, { gid: `ck-${p.slug}` }),
-                  }}
-                />
+                <div className="checkout-item-thumb">
+                  <img src={productImage(p, 'summary')} alt={p.name} loading="lazy" />
+                </div>
                 <div className="checkout-item-info">
                   <span className="name">{p.name}</span>
                   <span className="meta">

@@ -30,9 +30,7 @@ export default function SobrePage() {
       <section className="page-header">
         <div className="container">
           <span className="eyebrow">A essência</span>
-          <h1>
-            <em>Quietly</em> feminine.
-          </h1>
+          <h1>Quietly feminine.</h1>
           <p>
             Uma marca de moda feminina premium que celebra o romantismo moderno através de peças
             minimalistas, tecidos nobres e uma estética profundamente feminina.
@@ -208,9 +206,7 @@ export default function SobrePage() {
       </section>
 
       <section className="section container" style={{ textAlign: 'center' }}>
-        <h2 style={{ marginBottom: '1.5rem' }}>
-          <em>Junte-se</em> ao universo Anwen.
-        </h2>
+        <h2 style={{ marginBottom: '1.5rem' }}>Junte-se ao universo Anwen.</h2>
         <p
           style={{
             margin: '0 auto 2.5rem',

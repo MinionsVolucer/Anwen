@@ -47,7 +47,7 @@ export default function HomePage() {
       <section className="section container" id="destaques">
         <div className="section-head">
           <span className="eyebrow">Atelier Anwen</span>
-          <h2><em>Peças</em> em destaque</h2>
+          <h2>Peças em destaque</h2>
           <p>
             Uma curadoria enxuta para os dias mais importantes — mesmo que seja uma terça-feira qualquer.
           </p>
@@ -78,25 +78,11 @@ export default function HomePage() {
       <section className="section container">
         <div className="editorial">
           <div className="editorial-img">
-            <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="ed1" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#F5EDE2" />
-                  <stop offset="60%" stopColor="#E8C5B4" />
-                  <stop offset="100%" stopColor="#D4B89A" />
-                </linearGradient>
-              </defs>
-              <rect width="400" height="500" fill="url(#ed1)" />
-              <path
-                d="M200 100 C 175 100 165 130 170 160 C 173 180 185 195 195 200 C 205 205 210 215 208 225 C 205 240 195 250 188 270 C 180 295 175 330 178 380 C 180 420 185 460 195 490"
-                stroke="#FBF7F2" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity=".9"
-              />
-              <path
-                d="M200 100 C 225 100 235 130 230 160 C 227 180 215 195 205 200 C 195 205 190 215 192 225 C 195 240 205 250 212 270 C 220 295 225 330 222 380 C 220 420 215 460 205 490"
-                stroke="#FBF7F2" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity=".9"
-              />
-              <circle cx="200" cy="85" r="18" fill="none" stroke="#FBF7F2" strokeWidth="1.2" />
-            </svg>
+            <img
+              src="https://images.unsplash.com/photo-1623580674393-edf6eb7090f8?auto=format&fit=crop&w=1200&h=1500&q=85"
+              alt="Editorial Anwen — romantismo moderno"
+              loading="lazy"
+            />
           </div>
           <div className="editorial-text">
             <span className="eyebrow">A essência</span>
@@ -124,7 +110,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Nossos valores</span>
-            <h2><em>O cuidado</em> em cada detalhe.</h2>
+            <h2>O cuidado em cada detalhe.</h2>
           </div>
           <div className="values-grid">
             {[
@@ -152,7 +138,7 @@ export default function HomePage() {
       <section className="section container">
         <div className="section-head">
           <span className="eyebrow">Universo visual</span>
-          <h2><em>A paleta</em> Anwen.</h2>
+          <h2>A paleta Anwen.</h2>
           <p>Tons pastéis que acolhem como um abraço — a serenidade traduzida em cor.</p>
         </div>
         <div className="palette">
@@ -170,22 +156,23 @@ export default function HomePage() {
       <section className="section container">
         <div className="section-head">
           <span className="eyebrow">@anwen.atelier</span>
-          <h2><em>O universo</em> em movimento.</h2>
+          <h2>O universo em movimento.</h2>
         </div>
         <div className="ig-grid">
           {[
-            { bg: '#F2D7D5', el: <circle cx="50" cy="40" r="15" fill="#FBF7F2" opacity=".6" /> },
-            { bg: '#E8C5B4', el: <path d="M30 80 Q 50 30 70 80" stroke="#FBF7F2" strokeWidth=".7" fill="none" /> },
-            { bg: '#F5EDE2', el: <text x="50" y="55" textAnchor="middle" fontFamily="serif" fontStyle="italic" fontSize="14" fill="#6B4F3F">Anwen</text> },
-            { bg: '#D4B89A', el: <circle cx="35" cy="35" r="20" fill="none" stroke="#FBF7F2" strokeWidth=".5" /> },
-            { bg: '#E4D3C3', el: <path d="M20 20 L 80 80 M80 20 L 20 80" stroke="#FBF7F2" strokeWidth=".3" opacity=".5" /> },
-            { bg: '#F3D1BE', el: <path d="M50 20 Q 60 50 50 80 Q 40 50 50 20 Z" fill="#FBF7F2" opacity=".4" /> },
-          ].map((t, i) => (
-            <figure key={i}>
-              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-                <rect width="100" height="100" fill={t.bg} />
-                {t.el}
-              </svg>
+            { id: '1601421415261-a22d30aa0eb8', alt: 'Slip dress Olívia' },
+            { id: '1747815065172-a3234582223e', alt: 'Blazer Margot' },
+            { id: '1713812956728-9b4bee399d13', alt: 'Camisa Liz' },
+            { id: '1692180142575-c31fcd106b5b', alt: 'Trench Audrey' },
+            { id: '1766056278792-d5b15656b7e8', alt: 'Conjuntinho Suzy' },
+            { id: '1632282005753-29f80ed13c93', alt: 'Pantalona Camille' },
+          ].map((t) => (
+            <figure key={t.id}>
+              <img
+                src={`https://images.unsplash.com/photo-${t.id}?auto=format&fit=crop&w=500&h=500&q=80`}
+                alt={t.alt}
+                loading="lazy"
+              />
             </figure>
           ))}
         </div>

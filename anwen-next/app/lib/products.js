@@ -26,6 +26,9 @@ export const SILHOUETTES = {
     '<path d="M 150 90 C 120 90 110 130 115 170 C 118 200 130 240 130 290 L 130 360 L 170 360 L 170 290 C 170 240 182 200 185 170 C 190 130 180 90 150 90 Z" fill="#FBF7F2" opacity=".7"/>',
 };
 
+// Unsplash CDN base — URLs ja sao photo IDs; opcoes de tamanho ficam em productImage()
+const UN = (id) => `https://images.unsplash.com/photo-${id}`;
+
 export const PRODUCTS = [
   {
     slug: 'olivia',
@@ -38,6 +41,12 @@ export const PRODUCTS = [
     silhouette: 'slip-dress',
     gradient: ['#F2D7D5', '#E8C5B4'],
     gradientDir: 'vertical',
+    image: UN('1601421415261-a22d30aa0eb8'),
+    gallery: [
+      UN('1601421415261-a22d30aa0eb8'),
+      UN('1594019739447-6c8a1d744d61'),
+      UN('1572004862713-255fc4866dad'),
+    ],
     description:
       'Um slip dress que escorre como água sobre a pele. Caimento bias, alças finas reguláveis, decote em V suave. A peça para o jantar que importa — e para o domingo em casa.',
     composition: '100% cetim de seda · forro em cupro',
@@ -54,6 +63,12 @@ export const PRODUCTS = [
     silhouette: 'midi-dress',
     gradient: ['#E4D3C3', '#F2D7D5'],
     gradientDir: 'diagonal',
+    image: UN('1713629763763-ad3aa91f5dd4'),
+    gallery: [
+      UN('1713629763763-ad3aa91f5dd4'),
+      UN('1759873821340-24189bde9922'),
+      UN('1717632646740-7e6f5891dcbb'),
+    ],
     description:
       'Vestido camisa em tricoline italiana, cintura marcada com cinto removível em couro vegetal. Mangas três quartos, comprimento midi. Atravessa estações.',
     composition: '100% tricoline de algodão italiano',
@@ -71,6 +86,12 @@ export const PRODUCTS = [
     silhouette: 'blazer',
     gradient: ['#F3D1BE', '#D4B89A'],
     gradientDir: 'vertical',
+    image: UN('1747815065172-a3234582223e'),
+    gallery: [
+      UN('1747815065172-a3234582223e'),
+      UN('1747817330504-58697901fb74'),
+      UN('1598094545638-56c3c7e38b88'),
+    ],
     description:
       'O blazer assinatura Anwen. Modelagem oversized contida, ombros estruturados, lapela fina entalhada. Forro em cetim cor de pele. Veste sobre nada ou sobre tudo.',
     composition: '78% lã virgem · 22% poliéster · forro em viscose',
@@ -87,6 +108,12 @@ export const PRODUCTS = [
     silhouette: 'shirt',
     gradient: ['#F5EDE2', '#D9C5AE'],
     gradientDir: 'vertical',
+    image: UN('1713812956728-9b4bee399d13'),
+    gallery: [
+      UN('1713812956728-9b4bee399d13'),
+      UN('1752825609278-f9696bc9d7bd'),
+      UN('1686491730839-c6f71dd712b0'),
+    ],
     description:
       'A white shirt perfeita — em linho belga premium. Mangas bufantes contidas, punho com botão duplo de madrepérola, gola suavizada. Para os dias em que você quer ser notada pelo que carrega, não pelo que veste.',
     composition: '100% linho belga',
@@ -103,6 +130,12 @@ export const PRODUCTS = [
     silhouette: 'set-cropped',
     gradient: ['#F2D7D5', '#E4D3C3'],
     gradientDir: 'diagonal',
+    image: UN('1759229874709-a8d0de083b91'),
+    gallery: [
+      UN('1759229874709-a8d0de083b91'),
+      UN('1770294759055-2fddfc606537'),
+      UN('1759229874786-6d0cc75d95be'),
+    ],
     description:
       'Coordenado em malha canelada — cropped de alças finas e saia midi de cintura alta. Pode ser usado junto ou separado. Caimento que abraça sem apertar.',
     composition: '92% viscose · 8% elastano',
@@ -119,6 +152,12 @@ export const PRODUCTS = [
     silhouette: 'pants',
     gradient: ['#D9C5AE', '#D4B89A'],
     gradientDir: 'vertical',
+    image: UN('1632282005753-29f80ed13c93'),
+    gallery: [
+      UN('1632282005753-29f80ed13c93'),
+      UN('1594019756502-b8debb92f701'),
+      UN('1741605037162-b1f475a4a4d3'),
+    ],
     description:
       'Calça pantalona de cintura alta em linho belga. Pences delicadas na frente, barra ampla. Conversa com a camisa Liz, com o blazer Margot — ou sozinha, com sandália de tira fina.',
     composition: '100% linho belga',
@@ -136,6 +175,12 @@ export const PRODUCTS = [
     silhouette: 'set-knit',
     gradient: ['#F3D1BE', '#F2D7D5'],
     gradientDir: 'diagonal',
+    image: UN('1766056278792-d5b15656b7e8'),
+    gallery: [
+      UN('1766056278792-d5b15656b7e8'),
+      UN('1759229874914-c1ffdb3ebd0c'),
+      UN('1759229874681-39fb36b01e32'),
+    ],
     description:
       'Conjuntinho de tricô em fio natural — top de alças finas e calça de cordão. Para os domingos lentos, para receber em casa, para o vôo internacional. Vestir bonito mesmo sem sair.',
     composition: '70% algodão · 30% modal',
@@ -152,6 +197,12 @@ export const PRODUCTS = [
     silhouette: 'long-dress',
     gradient: ['#E8C5B4', '#D4B89A'],
     gradientDir: 'vertical',
+    image: UN('1623580674393-edf6eb7090f8'),
+    gallery: [
+      UN('1623580674393-edf6eb7090f8'),
+      UN('1776240742972-03db695dd0f1'),
+      UN('1765229279773-b10038a84425'),
+    ],
     description:
       'Vestido longo de cetim de seda — alças finas, decote reto, fenda discreta na lateral. A peça do casamento, da formatura, da noite que você vai querer lembrar.',
     composition: '100% cetim de seda · forro em cupro',
@@ -168,6 +219,12 @@ export const PRODUCTS = [
     silhouette: 'top',
     gradient: ['#F5EDE2', '#E8C5B4'],
     gradientDir: 'diagonal',
+    image: UN('1690338235263-68f2c173b5cc'),
+    gallery: [
+      UN('1690338235263-68f2c173b5cc'),
+      UN('1696202473623-50c1715227b4'),
+      UN('1666358059751-3accf39c2d95'),
+    ],
     description:
       'O top básico que não é básico. Algodão pima peruano, decote canoa, mangas curtas com costura francesa. Cabe em todo guarda-roupa.',
     composition: '100% algodão pima',
@@ -184,6 +241,12 @@ export const PRODUCTS = [
     silhouette: 'coat',
     gradient: ['#E4D3C3', '#D9C5AE'],
     gradientDir: 'vertical',
+    image: UN('1692180142575-c31fcd106b5b'),
+    gallery: [
+      UN('1692180142575-c31fcd106b5b'),
+      UN('1705092115047-89755a2d6dc0'),
+      UN('1718837615361-912c983c7899'),
+    ],
     description:
       'Trench coat em gabardine de algodão — corte clássico, cinto removível, dragonas discretas. Atemporal de verdade. A peça que você passará para sua filha.',
     composition: '100% gabardine de algodão · forro em viscose',
@@ -200,6 +263,12 @@ export const PRODUCTS = [
     silhouette: 'set-blouse',
     gradient: ['#F3D1BE', '#E8C5B4'],
     gradientDir: 'diagonal',
+    image: UN('1777123341066-c34a24b99188'),
+    gallery: [
+      UN('1777123341066-c34a24b99188'),
+      UN('1704775991545-fc0507822fea'),
+      UN('1580651214613-f4692d6d138f'),
+    ],
     description:
       'Coordenado em seda pura — blusa de mangas longas com punho franzido e calça pantalona de cintura alta. Vestir-se de feminilidade, em duas peças.',
     composition: '100% seda pura',
@@ -216,6 +285,12 @@ export const PRODUCTS = [
     silhouette: 'robe',
     gradient: ['#F2D7D5', '#F3D1BE'],
     gradientDir: 'vertical',
+    image: UN('1663016591029-a8962cfdcd8c'),
+    gallery: [
+      UN('1663016591029-a8962cfdcd8c'),
+      UN('1770294759006-356f25f4f156'),
+      UN('1766056278976-87f269e3b69c'),
+    ],
     description:
       'Robe de cetim de seda — manga ampla, cinto na cintura, comprimento até o joelho. Para o café da manhã na varanda, para depois do banho, para se sentir cuidada.',
     composition: '100% cetim de seda',
@@ -244,6 +319,24 @@ export function formatPrice(value) {
     'R$ ' +
     value.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
   );
+}
+
+// Monta URL Unsplash com parametros de tamanho/qualidade. Aspect 3:4 por padrao.
+// preset: 'card' | 'pdp' | 'thumb' | 'drawer' | 'bag' | 'summary' | 'ig'
+export function productImage(urlOrProduct, preset = 'card') {
+  const url = typeof urlOrProduct === 'string' ? urlOrProduct : urlOrProduct?.image;
+  if (!url) return '';
+  const sizes = {
+    card:    { w: 600,  h: 800,  q: 80 },
+    pdp:     { w: 1200, h: 1600, q: 85 },
+    thumb:   { w: 300,  h: 400,  q: 80 },
+    drawer:  { w: 220,  h: 300,  q: 80 },
+    bag:     { w: 320,  h: 420,  q: 80 },
+    summary: { w: 160,  h: 220,  q: 75 },
+    ig:      { w: 400,  h: 400,  q: 80 },
+  };
+  const s = sizes[preset] || sizes.card;
+  return `${url}?auto=format&fit=crop&w=${s.w}&h=${s.h}&q=${s.q}`;
 }
 
 // Renderiza o SVG da peça com gradient único por slug

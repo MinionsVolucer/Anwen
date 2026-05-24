@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCart } from '../lib/cart-context';
-import { findBySlug, formatPrice, productSVG } from '../lib/products';
+import { findBySlug, formatPrice, productImage } from '../lib/products';
 
 export default function CartDrawer() {
   const cart = useCart();
@@ -60,8 +60,9 @@ export default function CartDrawer() {
                     href={`/produto/${p.slug}`}
                     className="cart-item-thumb"
                     onClick={cart.closeDrawer}
-                    dangerouslySetInnerHTML={{ __html: productSVG(p, { gid: 'drawer' }) }}
-                  />
+                  >
+                    <img src={productImage(p, 'drawer')} alt={p.name} loading="lazy" />
+                  </Link>
                   <div className="cart-item-info">
                     <Link
                       href={`/produto/${p.slug}`}

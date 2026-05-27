@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import PageTransition from './components/PageTransition';
 import CartDrawer from './components/CartDrawer';
+import CookieConsent from './components/CookieConsent';
 import { CartProvider } from './lib/cart-context';
 
 const sora = Sora({
@@ -40,6 +41,7 @@ export default function RootLayout({ children }) {
             <Footer />
           </div>
           <CartDrawer />
+          <CookieConsent />
         </CartProvider>
       </body>
     </html>

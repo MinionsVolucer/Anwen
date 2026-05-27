@@ -1,5 +1,5 @@
 import TransitionLink from './components/TransitionLink';
-import ProductCard from './components/ProductCard';
+import FeaturedCarousel from './components/FeaturedCarousel';
 import NewsletterForm from './components/NewsletterForm';
 import { findBySlug } from './lib/products';
 
@@ -12,7 +12,16 @@ const SWATCHES = [
   { name: 'Champagne', hex: '#D4B89A' },
 ];
 
-const FEATURED_SLUGS = ['olivia', 'liz', 'margot', 'aurora'];
+const FEATURED_SLUGS = [
+  'olivia',
+  'liz',
+  'margot',
+  'aurora',
+  'diane',
+  'camille',
+  'suzy',
+  'audrey',
+];
 const FEATURED = FEATURED_SLUGS.map(findBySlug).filter(Boolean);
 
 export default function HomePage() {
@@ -53,11 +62,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="products">
-          {FEATURED.map((p) => (
-            <ProductCard key={p.slug} product={p} gradId={`home-${p.slug}`} />
-          ))}
-        </div>
+        <FeaturedCarousel products={FEATURED} />
 
         <div style={{ textAlign: 'center', marginTop: '4rem' }}>
           <TransitionLink href="/colecao" className="btn">

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import TransitionLink from './TransitionLink';
 import MobileMenu from './MobileMenu';
 import CartToggle from './CartToggle';
+import NavDropdown from './NavDropdown';
 
 export default function Header() {
   const pathname = usePathname();
@@ -34,12 +35,7 @@ export default function Header() {
             >
               Coleção
             </TransitionLink>
-            <TransitionLink
-              href="/sobre"
-              className={`nav-link${isActive('/sobre') ? ' is-active' : ''}`}
-            >
-              Sobre
-            </TransitionLink>
+            <NavDropdown label="Sobre" />
           </div>
 
           <TransitionLink href="/" className="logo" aria-label="Anwen — voltar à home">

@@ -1,4 +1,5 @@
 import TransitionLink from './TransitionLink';
+import CookiePreferencesButton from './CookiePreferencesButton';
 
 export default function Footer() {
   return (
@@ -62,6 +63,17 @@ export default function Footer() {
               <li><TransitionLink href="/contato">Guia de medidas</TransitionLink></li>
               <li><TransitionLink href="/contato">Trocas e devoluções</TransitionLink></li>
               <li><TransitionLink href="/contato">FAQ</TransitionLink></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h3 className="eyebrow">Legal</h3>
+            <ul>
+              <li><TransitionLink href="/politica-de-privacidade">Política de Privacidade</TransitionLink></li>
+              <li><TransitionLink href="/politica-de-cookies">Política de Cookies</TransitionLink></li>
+              <li><TransitionLink href="/termos-de-uso">Termos de Uso</TransitionLink></li>
+              <li><TransitionLink href="/termos-de-servico">Termos de Serviço</TransitionLink></li>
+              <li><CookiePreferencesButton>Gerenciar cookies</CookiePreferencesButton></li>
             </ul>
           </div>
         </div>

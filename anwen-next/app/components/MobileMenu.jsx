@@ -4,23 +4,28 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import TransitionLink from './TransitionLink';
 
-const LINKS = [
+const PRIMARY_LINKS = [
   { href: '/', label: 'Início' },
   { href: '/colecao', label: 'Coleção' },
-  { href: '/sobre', label: 'Sobre' },
+  { href: '/sobre', label: 'Sobre nós' },
   { href: '/contato', label: 'Contato' },
+];
+
+const LEGAL_LINKS = [
+  { href: '/politica-de-privacidade', label: 'Política de Privacidade' },
+  { href: '/politica-de-cookies', label: 'Política de Cookies' },
+  { href: '/termos-de-uso', label: 'Termos de Uso' },
+  { href: '/termos-de-servico', label: 'Termos de Serviço' },
 ];
 
 export default function MobileMenu({ open, onClose }) {
   const pathname = usePathname();
 
-  // Fecha automaticamente ao mudar de rota
   useEffect(() => {
     if (open) onClose();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
-  // Controle de scroll do body + tecla Esc
   useEffect(() => {
     if (open) {
       document.body.classList.add('menu-open');
@@ -55,7 +60,7 @@ export default function MobileMenu({ open, onClose }) {
       <span className="mobile-menu-eyebrow">Anwen Atelier</span>
 
       <nav className="mobile-menu-nav" aria-label="Navegação principal">
-        {LINKS.map((l) => (
+        {PRIMARY_LINKS.map((l) => (
           <TransitionLink
             key={l.href}
             href={l.href}
@@ -65,6 +70,24 @@ export default function MobileMenu({ open, onClose }) {
           </TransitionLink>
         ))}
       </nav>
+
+      <div className="mobile-menu-legal">
+        <span className="mobile-menu-section-title">Legal</span>
+        <ul>
+          {LEGAL_LINKS.map((l) => (
+            <li key={l.href}>
+              <TransitionLink
+                href={l.href}
+                className={`mobile-menu-legal-link${
+                  pathname === l.href ? ' is-active' : ''
+                }`}
+              >
+                {l.label}
+              </TransitionLink>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <p className="mobile-menu-tagline">Vestir-se de feminilidade.</p>
 

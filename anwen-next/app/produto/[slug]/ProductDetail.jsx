@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ProductCard from '../../components/ProductCard';
 import { useCart } from '../../lib/cart-context';
 import { formatPrice, productImage } from '../../lib/products';
@@ -18,9 +18,37 @@ export default function ProductDetail({ product, related }) {
   const cart = useCart();
   const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
   const [activeThumb, setActiveThumb] = useState(0);
+  const trackRef = useRef(null);
+  const isScrollingProgrammatically = useRef(false);
 
   const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
-  const mainUrl = gallery[activeThumb] || gallery[0];
+
+  const goToSlide = useCallback((i) => {
+    const el = trackRef.current;
+    const clamped = Math.max(0, Math.min(gallery.length - 1, i));
+    setActiveThumb(clamped);
+    if (el) {
+      isScrollingProgrammatically.current = true;
+      el.scrollTo({ left: clamped * el.clientWidth, behavior: 'smooth' });
+      window.setTimeout(() => {
+        isScrollingProgrammatically.current = false;
+      }, 600);
+    }
+  }, [gallery.length]);
+
+  const handleScroll = useCallback(() => {
+    const el = trackRef.current;
+    if (!el || isScrollingProgrammatically.current) return;
+    const i = Math.round(el.scrollLeft / el.clientWidth);
+    setActiveThumb(Math.max(0, Math.min(gallery.length - 1, i)));
+  }, [gallery.length]);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.addEventListener('scroll', handleScroll, { passive: true });
+    return () => el.removeEventListener('scroll', handleScroll);
+  }, [handleScroll]);
 
   return (
     <>
@@ -28,10 +56,55 @@ export default function ProductDetail({ product, related }) {
         <div className="pdp-grid">
           <div className="pdp-gallery">
             <div className="pdp-gallery-main">
-              <img
-                src={productImage(mainUrl, 'pdp')}
-                alt={`${product.name} — ${product.meta}`}
-              />
+              <div className="pdp-gallery-track" ref={trackRef}>
+                {gallery.map((url, i) => (
+                  <div className="pdp-gallery-slide" key={i}>
+                    <img
+                      src={productImage(url, 'pdp')}
+                      alt={`${product.name} — ${product.meta} (${i + 1}/${gallery.length})`}
+                    />
+                  </div>
+                ))}
+              </div>
+              {gallery.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="pdp-arrow pdp-arrow--prev"
+                    aria-label="Imagem anterior"
+                    onClick={() => goToSlide(activeThumb - 1)}
+                    disabled={activeThumb === 0}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+                      <path d="M15 5 L 8 12 L 15 19" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    className="pdp-arrow pdp-arrow--next"
+                    aria-label="Próxima imagem"
+                    onClick={() => goToSlide(activeThumb + 1)}
+                    disabled={activeThumb === gallery.length - 1}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+                      <path d="M9 5 L 16 12 L 9 19" />
+                    </svg>
+                  </button>
+                  <div className="pdp-gallery-dots" role="tablist" aria-label="Selecionar imagem">
+                    {gallery.map((_, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        role="tab"
+                        aria-selected={i === activeThumb}
+                        aria-label={`Ir para imagem ${i + 1}`}
+                        className={`pdp-gallery-dot${i === activeThumb ? ' is-active' : ''}`}
+                        onClick={() => goToSlide(i)}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
             <div className="pdp-gallery-thumbs">
               {gallery.map((url, i) => (
@@ -39,7 +112,7 @@ export default function ProductDetail({ product, related }) {
                   type="button"
                   key={i}
                   className={`thumb${activeThumb === i ? ' is-active' : ''}`}
-                  onClick={() => setActiveThumb(i)}
+                  onClick={() => goToSlide(i)}
                   aria-label={`Imagem ${i + 1}`}
                 >
                   <img

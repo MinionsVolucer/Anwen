@@ -1,30 +1,64 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import TransitionLink from './TransitionLink';
+
+const SOBRE_GROUPS = [
+  {
+    title: 'Essência',
+    items: [
+      { href: '/sobre', label: 'Sobre nós', desc: 'História, missão e processo.' },
+    ],
+  },
+  {
+    title: 'Legal',
+    items: [
+      {
+        href: '/politica-de-privacidade',
+        label: 'Política de Privacidade',
+        desc: 'LGPD · Lei 13.709/2018',
+      },
+      {
+        href: '/politica-de-cookies',
+        label: 'Política de Cookies',
+        desc: 'Como gerenciamos cookies.',
+      },
+      {
+        href: '/termos-de-uso',
+        label: 'Termos de Uso',
+        desc: 'Regras de uso do site.',
+      },
+      {
+        href: '/termos-de-servico',
+        label: 'Termos de Serviço',
+        desc: 'Compra, entrega e trocas.',
+      },
+    ],
+  },
+];
+
+const SOBRE_HREFS = SOBRE_GROUPS.flatMap((g) => g.items.map((i) => i.href));
 
 const PRIMARY_LINKS = [
   { href: '/', label: 'Início' },
   { href: '/colecao', label: 'Coleção' },
-  { href: '/sobre', label: 'Sobre nós' },
+  { dropdown: 'sobre', label: 'Sobre' },
   { href: '/contato', label: 'Contato' },
-];
-
-const LEGAL_LINKS = [
-  { href: '/politica-de-privacidade', label: 'Política de Privacidade' },
-  { href: '/politica-de-cookies', label: 'Política de Cookies' },
-  { href: '/termos-de-uso', label: 'Termos de Uso' },
-  { href: '/termos-de-servico', label: 'Termos de Serviço' },
 ];
 
 export default function MobileMenu({ open, onClose }) {
   const pathname = usePathname();
+  const [sobreOpen, setSobreOpen] = useState(false);
 
   useEffect(() => {
     if (open) onClose();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
+
+  useEffect(() => {
+    if (!open) setSobreOpen(false);
+  }, [open]);
 
   useEffect(() => {
     if (open) {
@@ -41,6 +75,8 @@ export default function MobileMenu({ open, onClose }) {
       document.body.classList.remove('menu-open');
     };
   }, [open, onClose]);
+
+  const sobreIsActive = SOBRE_HREFS.includes(pathname);
 
   return (
     <div
@@ -60,34 +96,85 @@ export default function MobileMenu({ open, onClose }) {
       <span className="mobile-menu-eyebrow">Anwen Atelier</span>
 
       <nav className="mobile-menu-nav" aria-label="Navegação principal">
-        {PRIMARY_LINKS.map((l) => (
-          <TransitionLink
-            key={l.href}
-            href={l.href}
-            className={`mobile-menu-link${pathname === l.href ? ' is-active' : ''}`}
-          >
-            {l.label}
-          </TransitionLink>
-        ))}
-      </nav>
-
-      <div className="mobile-menu-legal">
-        <span className="mobile-menu-section-title">Legal</span>
-        <ul>
-          {LEGAL_LINKS.map((l) => (
-            <li key={l.href}>
-              <TransitionLink
-                href={l.href}
-                className={`mobile-menu-legal-link${
-                  pathname === l.href ? ' is-active' : ''
-                }`}
+        {PRIMARY_LINKS.map((l) => {
+          if (l.dropdown === 'sobre') {
+            return (
+              <div
+                key="sobre"
+                className={`mobile-menu-dropdown${sobreOpen ? ' is-open' : ''}`}
               >
-                {l.label}
-              </TransitionLink>
-            </li>
-          ))}
-        </ul>
-      </div>
+                <button
+                  type="button"
+                  className={`mobile-menu-link mobile-menu-dropdown-trigger${
+                    sobreIsActive ? ' is-active' : ''
+                  }`}
+                  aria-expanded={sobreOpen}
+                  aria-controls="mobile-sobre-panel"
+                  onClick={() => setSobreOpen((v) => !v)}
+                >
+                  <span>{l.label}</span>
+                  <svg
+                    className="mobile-menu-caret"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 5 L 6 8 L 9 5" />
+                  </svg>
+                </button>
+
+                <div
+                  id="mobile-sobre-panel"
+                  className="mobile-menu-dropdown-panel"
+                  role="region"
+                  aria-hidden={!sobreOpen}
+                >
+                  <div className="mobile-menu-dropdown-inner">
+                    {SOBRE_GROUPS.map((group) => (
+                      <div className="mobile-menu-dropdown-group" key={group.title}>
+                        <span className="eyebrow mobile-menu-dropdown-group-title">
+                          {group.title}
+                        </span>
+                        <ul>
+                          {group.items.map((item) => (
+                            <li key={item.href}>
+                              <TransitionLink
+                                href={item.href}
+                                tabIndex={sobreOpen ? 0 : -1}
+                                className={`mobile-menu-dropdown-link${
+                                  pathname === item.href ? ' is-active' : ''
+                                }`}
+                              >
+                                <span className="mobile-menu-dropdown-link-label italic">
+                                  {item.label}
+                                </span>
+                                <span className="mobile-menu-dropdown-link-desc">
+                                  {item.desc}
+                                </span>
+                              </TransitionLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          }
+          return (
+            <TransitionLink
+              key={l.href}
+              href={l.href}
+              className={`mobile-menu-link${pathname === l.href ? ' is-active' : ''}`}
+            >
+              {l.label}
+            </TransitionLink>
+          );
+        })}
+      </nav>
 
       <p className="mobile-menu-tagline">Vestir-se de feminilidade.</p>
 

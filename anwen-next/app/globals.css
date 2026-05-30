@@ -357,6 +357,9 @@ p { max-width: 60ch; }
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding-bottom: .5rem;
+  /* Toque: só captura swipe horizontal. Pan vertical passa para a página. */
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
 }
 .products-track::-webkit-scrollbar { display: none; }
 .products-slide {
@@ -407,6 +410,160 @@ p { max-width: 60ch; }
 @media (max-width: 520px) {
   .products-slide { flex-basis: 78%; }
 }
+
+/* -------- Showcase carrossel (coleção) — slide grande, focado em venda -------- */
+.showcase {
+  background: var(--creme-perola);
+  padding: var(--space-lg) 0;
+}
+.showcase-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto var(--space-md);
+}
+.showcase-head h2 { margin-top: 1rem; }
+.showcase-carousel {
+  position: relative;
+}
+.showcase-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+}
+.showcase-track::-webkit-scrollbar { display: none; }
+.showcase-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 0 1rem;
+}
+.showcase-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--nude-suave);
+}
+.showcase-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.showcase-tag {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  z-index: 2;
+  background: var(--branco-perolado);
+  padding: .4rem 1rem;
+  font-size: var(--fs-micro);
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--marrom-cacau);
+}
+.showcase-info { padding-right: 1rem; }
+.showcase-info .eyebrow { color: var(--marrom-suave); display: block; margin-bottom: .8rem; }
+.showcase-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  color: var(--marrom-cacau);
+  margin-bottom: .4rem;
+  line-height: 1.05;
+}
+.showcase-meta {
+  color: var(--marrom-suave);
+  font-size: 1rem;
+  margin-bottom: 1.4rem;
+  letter-spacing: .04em;
+}
+.showcase-desc {
+  color: var(--marrom-suave);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+  max-width: 44ch;
+}
+.showcase-price {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--marrom-cacau);
+  margin-bottom: 1.8rem;
+  letter-spacing: .02em;
+}
+.showcase-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.showcase-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--branco-perolado);
+  border: 1px solid rgba(107, 79, 63, .15);
+  color: var(--marrom-cacau);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 8px 24px rgba(107, 79, 63, .12);
+  transition: opacity .3s ease, background .3s ease, color .3s ease;
+}
+.showcase-arrow svg { width: 1.1rem; height: 1.1rem; }
+.showcase-arrow:hover:not(:disabled) {
+  background: var(--marrom-cacau);
+  color: var(--branco-perolado);
+}
+.showcase-arrow:disabled { opacity: 0; pointer-events: none; }
+.showcase-arrow--prev { left: -1.5rem; }
+.showcase-arrow--next { right: -1.5rem; }
+.showcase-dots {
+  display: flex;
+  justify-content: center;
+  gap: .6rem;
+  margin-top: 2.5rem;
+}
+.showcase-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(107, 79, 63, .2);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background .3s ease, transform .3s ease;
+}
+.showcase-dot.is-active {
+  background: var(--marrom-cacau);
+  transform: scale(1.25);
+}
+
+@media (max-width: 900px) {
+  .showcase-slide {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    padding: 0;
+  }
+  .showcase-info { padding: 0 1rem; text-align: center; }
+  .showcase-desc { margin-inline: auto; }
+  .showcase-actions { justify-content: center; }
+  .showcase-arrow--prev { left: .25rem; }
+  .showcase-arrow--next { right: .25rem; }
+}
+
 .product { display: block; text-align: center; cursor: pointer; transition: transform .6s ease; }
 .product:hover { opacity: 1; transform: translateY(-4px); }
 .product-figure {
@@ -533,6 +690,7 @@ p { max-width: 60ch; }
   display: flex;
   gap: .8rem;
   flex-wrap: wrap;
+  justify-content: center;
 }
 .newsletter-form input {
   flex: 1;
@@ -640,7 +798,7 @@ p { max-width: 60ch; }
 }
 
 .page-header {
-  padding-top: 12rem;
+  padding-top: 10rem;
   padding-bottom: var(--space-lg);
   text-align: center;
   background: linear-gradient(180deg, var(--creme-perola) 0%, var(--branco-perolado) 100%);
@@ -828,7 +986,7 @@ p { max-width: 60ch; }
   .mobile-menu {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     text-align: center;
     position: fixed;
@@ -839,7 +997,10 @@ p { max-width: 60ch; }
     background: var(--branco-perolado);
     z-index: 150;
     padding: 5rem 2rem 3rem;
-    gap: 1.5rem;
+    gap: 1.2rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-12px);
@@ -909,6 +1070,90 @@ p { max-width: 60ch; }
     font-style: italic;
   }
 
+  /* Dropdown "Sobre" — sub-painel inline com grupos Essência + Legal (igual ao desktop) */
+  .mobile-menu-dropdown { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  .mobile-menu-dropdown-trigger {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .mobile-menu-caret {
+    width: .8rem;
+    height: .8rem;
+    transition: transform .35s ease;
+    color: var(--marrom-suave);
+    flex-shrink: 0;
+  }
+  .mobile-menu-dropdown.is-open .mobile-menu-caret { transform: rotate(180deg); }
+  .mobile-menu-dropdown-panel {
+    width: 100%;
+    max-width: 360px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height .45s cubic-bezier(.2,.7,.2,1), opacity .35s ease, margin .35s ease;
+  }
+  .mobile-menu-dropdown.is-open .mobile-menu-dropdown-panel {
+    max-height: 720px;
+    opacity: 1;
+    margin-top: 1rem;
+  }
+  .mobile-menu-dropdown-inner {
+    background: var(--creme-perola);
+    border: 1px solid rgba(107, 79, 63, .12);
+    padding: 1.4rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    text-align: left;
+  }
+  .mobile-menu-dropdown-group { display: flex; flex-direction: column; }
+  .mobile-menu-dropdown-group-title {
+    display: block;
+    margin-bottom: .9rem;
+    color: var(--marrom-suave);
+  }
+  .mobile-menu-dropdown-group ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .mobile-menu-dropdown-link {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    color: var(--marrom-cacau);
+    padding: .55rem .8rem;
+    border-radius: 2px;
+    transition: background .3s ease;
+  }
+  .mobile-menu-dropdown-link.is-active,
+  .mobile-menu-dropdown-link:hover {
+    background: var(--branco-perolado);
+    opacity: 1;
+  }
+  .mobile-menu-dropdown-link-label {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--marrom-cacau);
+    line-height: 1.2;
+  }
+  .mobile-menu-dropdown-link-desc {
+    font-size: .8rem;
+    color: var(--marrom-suave);
+    letter-spacing: .04em;
+    line-height: 1.4;
+    margin-top: .15rem;
+  }
+
+  /* (legado) seção Legal antiga ainda definida abaixo, mas não é mais renderizada */
   .mobile-menu-legal {
     width: 100%;
     max-width: 320px;
@@ -1053,7 +1298,7 @@ p { max-width: 60ch; }
 }
 @media (max-width: 720px) {
   :root { --space-xl: 5rem; --space-lg: 3rem; --gutter: 1.4rem; }
-  /* Mobile: nav-inner em coluna unica centralizada. Hamburger absoluta a direita. */
+  /* Mobile: carrinho à esquerda, logo centralizado, hambúrguer à direita. */
   .nav-inner {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -1061,6 +1306,7 @@ p { max-width: 60ch; }
   }
   .nav-left,
   .nav-right { display: none !important; } /* desktop nav escondida no mobile */
+  .logo { font-size: 1.4rem; }
   .menu-toggle {
     display: block;
     position: absolute;
@@ -1070,7 +1316,16 @@ p { max-width: 60ch; }
   }
   .hero { min-height: 90vh; padding-top: 90px; }
   .hero-scroll { display: none; }
-  .footer-grid { grid-template-columns: 1fr; }
+  /* Page header: muito menos espaço em cima no mobile */
+  .page-header { padding-top: 6.5rem; padding-bottom: 2.5rem; }
+  .page-header h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+  .page-header p { font-size: 1rem; }
+  /* Footer mobile: marca em cima ocupando linha inteira, depois colunas em 2x2. */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 2rem;
+  }
+  .footer-brand { grid-column: 1 / -1; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .ig-grid { grid-template-columns: repeat(2, 1fr); }
   .filters { gap: 1.2rem; }
@@ -1367,12 +1622,82 @@ body.cart-open { overflow: hidden; }
   gap: 1rem;
 }
 .pdp-gallery-main {
+  position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--nude-suave);
 }
+.pdp-gallery-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+}
+.pdp-gallery-track::-webkit-scrollbar { display: none; }
+.pdp-gallery-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
 .pdp-gallery-main svg,
 .pdp-gallery-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pdp-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: rgba(251, 247, 242, .92);
+  border: 1px solid rgba(107, 79, 63, .12);
+  color: var(--marrom-cacau);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 8px 24px rgba(107, 79, 63, .12);
+  transition: opacity .3s ease, background .3s ease, color .3s ease;
+}
+.pdp-arrow svg { width: 1rem; height: 1rem; }
+.pdp-arrow:hover:not(:disabled) {
+  background: var(--marrom-cacau);
+  color: var(--branco-perolado);
+}
+.pdp-arrow:disabled { opacity: 0; pointer-events: none; }
+.pdp-arrow--prev { left: .75rem; }
+.pdp-arrow--next { right: .75rem; }
+.pdp-gallery-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: .9rem;
+  display: flex;
+  justify-content: center;
+  gap: .45rem;
+  z-index: 2;
+}
+.pdp-gallery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(251, 247, 242, .55);
+  border: 1px solid rgba(107, 79, 63, .25);
+  cursor: pointer;
+  padding: 0;
+  transition: background .3s ease, transform .3s ease;
+}
+.pdp-gallery-dot.is-active {
+  background: var(--marrom-cacau);
+  border-color: var(--marrom-cacau);
+  transform: scale(1.2);
+}
 .pdp-gallery-thumbs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1894,10 +2219,11 @@ body.cart-open { overflow: hidden; }
 
 @media (max-width: 720px) {
   .cart-drawer { width: 100vw; }
+  /* Carrinho mobile à esquerda — afastado da hambúrguer e não compete com a logo */
   .cart-toggle-mobile {
     display: inline-flex;
     position: absolute;
-    right: 48px;
+    left: 0;
     top: 50%;
     transform: translateY(-50%);
   }
@@ -1971,10 +2297,12 @@ body.cart-open { overflow: hidden; }
   line-height: 1.55;
 }
 .legal-hero-actions {
-  display: flex;
+  display: flex !important;
   flex-wrap: wrap;
   gap: .9rem;
+  visibility: visible;
 }
+.legal-hero-actions .btn { display: inline-block; }
 
 /* Stats row */
 .legal-stats {
@@ -2359,7 +2687,33 @@ body.cart-open { overflow: hidden; }
   .legal-related-card { border-right: none; }
 }
 @media (max-width: 560px) {
-  .legal-hero h1 { font-size: clamp(2.2rem, 8vw, 3rem); }
+  /* Breadcrumb: cabe em uma linha sem trocar de tamanho gritante */
+  .legal-breadcrumb {
+    padding-top: 6rem;
+    padding-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: .35rem;
+    font-size: .58rem;
+    letter-spacing: .22em;
+  }
+  /* Hero: título menor, paddings menores, ações empilhadas full-width */
+  .legal-hero {
+    padding-block: 1.5rem 2.5rem;
+  }
+  .legal-hero h1 {
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+    margin-bottom: 1.2rem;
+    max-width: none;
+    line-height: 1.1;
+  }
+  .legal-hero-sub {
+    font-size: 1rem;
+    margin-bottom: 1.6rem;
+  }
+  .legal-hero-actions { flex-direction: column; align-items: stretch; gap: .7rem; }
+  .legal-hero-actions .btn { width: 100%; text-align: center; }
+
+  /* Stats: 1 coluna empilhada */
   .legal-stats-grid { grid-template-columns: 1fr; }
   .legal-stats-grid > li {
     border-left: none !important;
@@ -2367,8 +2721,35 @@ body.cart-open { overflow: hidden; }
     padding: 1rem 0;
   }
   .legal-stats-grid > li:first-child { border-top: none; padding-top: 0; }
-  .legal-numbered > li { grid-template-columns: 48px 1fr; gap: 1rem; }
-  .legal-cta-inner { flex-direction: column; align-items: flex-start; }
+
+  /* Seções: menos padding vertical e cabeçalho mais enxuto */
+  .legal-section { padding-block: 2.5rem; }
+  .legal-section-head { margin-bottom: 1.6rem; padding-bottom: 1.2rem; }
+  .legal-section-head h2 { font-size: clamp(1.6rem, 6vw, 2rem); }
+  .legal-section-head p { font-size: .98rem; }
+
+  /* Numbered list: encaixe melhor no estreito */
+  .legal-numbered > li {
+    grid-template-columns: 40px 1fr;
+    gap: .9rem;
+    padding: 1.2rem 0;
+  }
+  .legal-numbered-index { font-size: 1.35rem; }
+  .legal-numbered-text strong { font-size: 1rem; }
+
+  /* Cards: padding menor */
+  .legal-card { padding: 1.3rem 1.2rem; }
+  .legal-card h3 { font-size: 1.15rem; margin-bottom: .55rem; }
+
+  /* CTA pre-footer: empilhar e botoes full-width */
+  .legal-cta { padding-block: 2.5rem; }
+  .legal-cta-inner { flex-direction: column; align-items: stretch; gap: 1.5rem; }
+  .legal-cta h2 { font-size: 1.6rem; max-width: none; }
+  .legal-cta-actions { flex-direction: column; }
+  .legal-cta-actions .btn { width: 100%; text-align: center; }
+
+  /* Lead/highlight texto menor */
+  .legal-lead { font-size: 1.05rem !important; }
 }
 
 /* ============================================

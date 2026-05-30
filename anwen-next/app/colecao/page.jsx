@@ -1,10 +1,15 @@
 import CollectionGrid from '../components/CollectionGrid';
+import ShowcaseCarousel from '../components/ShowcaseCarousel';
+import { findBySlug } from '../lib/products';
 
 export const metadata = {
   title: 'Coleção · Anwen',
   description:
     'Coleção Anwen — vestidos, conjuntos, alfaiataria feminina e peças minimalistas em tecidos nobres.',
 };
+
+const SHOWCASE_SLUGS = ['olivia', 'margot', 'liz', 'aurora', 'audrey'];
+const SHOWCASE = SHOWCASE_SLUGS.map(findBySlug).filter(Boolean);
 
 export default function ColecaoPage() {
   return (
@@ -23,6 +28,8 @@ export default function ColecaoPage() {
           </p>
         </div>
       </section>
+
+      <ShowcaseCarousel products={SHOWCASE} />
 
       <CollectionGrid />
 

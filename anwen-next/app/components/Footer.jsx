@@ -1,14 +1,30 @@
 import TransitionLink from './TransitionLink';
 import CookiePreferencesButton from './CookiePreferencesButton';
+import NewsletterForm from './NewsletterForm';
+import Logo from './Logo';
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
+        {/* Chamada newsletter */}
+        <div className="footer-cta">
+          <div className="footer-cta-text">
+            <span className="eyebrow">Lista íntima Anwen</span>
+            <h3>
+              Receba primeiro — prévias de coleção, convites e pequenos gestos exclusivos.
+            </h3>
+          </div>
+          <div className="footer-cta-form">
+            <NewsletterForm buttonLabel="Assinar" />
+          </div>
+        </div>
+
         <div className="footer-grid">
           <div className="footer-brand">
             <span className="logo">
-              ANWEN <small>quietly feminine</small>
+              <Logo />
+              <small>quietly feminine</small>
             </span>
             <p>
               Moda feminina premium minimalista. Romantismo moderno em peças atemporais —
@@ -34,25 +50,29 @@ export default function Footer() {
                 </svg>
               </a>
             </div>
+            <div className="footer-contact">
+              <a href="mailto:atelier@anwen.com.br">atelier@anwen.com.br</a>
+              <a href="https://wa.me/5500000000000">WhatsApp · Consultora de estilo</a>
+            </div>
           </div>
 
           <div className="footer-col">
-            <h3 className="eyebrow">Atelier</h3>
+            <h3 className="eyebrow">Navegar</h3>
             <ul>
-              <li><TransitionLink href="/colecao">Coleção atual</TransitionLink></li>
-              <li><TransitionLink href="/colecao">Vestidos</TransitionLink></li>
-              <li><TransitionLink href="/colecao">Alfaiataria</TransitionLink></li>
-              <li><TransitionLink href="/colecao">Loungewear</TransitionLink></li>
+              <li><TransitionLink href="/colecao">Coleção</TransitionLink></li>
+              <li><TransitionLink href="/lookbook">Lookbook</TransitionLink></li>
+              <li><TransitionLink href="/sobre">Atelier</TransitionLink></li>
+              <li><a href="/#destaques">Peças em destaque</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h3 className="eyebrow">Anwen</h3>
+            <h3 className="eyebrow">Coleção</h3>
             <ul>
-              <li><TransitionLink href="/sobre">Sobre</TransitionLink></li>
-              <li><TransitionLink href="/sobre">Manifesto</TransitionLink></li>
-              <li><TransitionLink href="/sobre">Sustentabilidade</TransitionLink></li>
-              <li><a href="/#newsletter">Lista íntima</a></li>
+              <li><TransitionLink href="/colecao">Vestidos</TransitionLink></li>
+              <li><TransitionLink href="/colecao">Alfaiataria</TransitionLink></li>
+              <li><TransitionLink href="/colecao">Conjuntos</TransitionLink></li>
+              <li><TransitionLink href="/colecao">Loungewear</TransitionLink></li>
             </ul>
           </div>
 
@@ -80,7 +100,14 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>© 2026 Anwen Atelier · Todos os direitos reservados</span>
-          <span>Vestir-se de feminilidade.</span>
+          <div className="footer-pay" aria-label="Formas de pagamento">
+            <span>Pix</span>
+            <span>Visa</span>
+            <span>Master</span>
+            <span>Amex</span>
+            <span>Elo</span>
+          </div>
+          <span className="footer-bottom-tagline">Vestir-se de feminilidade.</span>
         </div>
       </div>
     </footer>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import Logo from './Logo';
 
 const REVEAL_SELECTOR =
   '.section, .editorial, .product, .swatch, .diff-card, .value, .ig-grid figure, .faq-item';
@@ -73,7 +74,9 @@ export default function PageTransition() {
 
   return (
     <div className="page-transition" aria-hidden="true">
-      <span className="page-transition-logo">ANWEN</span>
+      <span className="page-transition-logo">
+        <Logo className="page-transition-logo-img" title="" />
+      </span>
     </div>
   );
 }

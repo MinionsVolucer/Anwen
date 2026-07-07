@@ -6,6 +6,7 @@ import TransitionLink from './TransitionLink';
 import MobileMenu from './MobileMenu';
 import CartToggle from './CartToggle';
 import NavDropdown from './NavDropdown';
+import Logo from './Logo';
 
 export default function Header() {
   const pathname = usePathname();
@@ -39,12 +40,15 @@ export default function Header() {
           </div>
 
           <TransitionLink href="/" className="logo" aria-label="Anwen — voltar à home">
-            ANWEN
+            <Logo />
             <small>quietly feminine</small>
           </TransitionLink>
 
           <div className="nav-right">
-            <TransitionLink href="/colecao" className="nav-link">
+            <TransitionLink
+              href="/lookbook"
+              className={`nav-link${isActive('/lookbook') ? ' is-active' : ''}`}
+            >
               Lookbook
             </TransitionLink>
             <TransitionLink
@@ -53,9 +57,12 @@ export default function Header() {
             >
               Contato
             </TransitionLink>
-            <a href="/#newsletter" className="nav-link">
+            <TransitionLink
+              href="/sobre"
+              className={`nav-link${isActive('/sobre') ? ' is-active' : ''}`}
+            >
               Atelier
-            </a>
+            </TransitionLink>
             <CartToggle />
           </div>
 

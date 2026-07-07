@@ -43,6 +43,7 @@ const SOBRE_HREFS = SOBRE_GROUPS.flatMap((g) => g.items.map((i) => i.href));
 const PRIMARY_LINKS = [
   { href: '/', label: 'Início' },
   { href: '/colecao', label: 'Coleção' },
+  { href: '/lookbook', label: 'Lookbook' },
   { dropdown: 'sobre', label: 'Sobre' },
   { href: '/contato', label: 'Contato' },
 ];

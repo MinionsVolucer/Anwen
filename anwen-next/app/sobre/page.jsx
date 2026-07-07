@@ -89,7 +89,7 @@ const PROCESSO = [
 
 export default function SobrePage() {
   return (
-    <>
+    <div className="atelier-page">
       <nav className="legal-breadcrumb container" aria-label="Caminho de navegação">
         <TransitionLink href="/">Início</TransitionLink>
         <span aria-hidden="true">/</span>
@@ -245,6 +245,6 @@ export default function SobrePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { findBySlug, PRODUCTS } from '../../lib/products';
+import { findBySlug, PRODUCTS, productImage } from '../../lib/products';
 import ProductDetail from './ProductDetail';
 
 export function generateStaticParams() {
@@ -12,9 +12,25 @@ export async function generateMetadata({ params }) {
   if (!product) {
     return { title: 'Não encontrado · Anwen' };
   }
+  const title = `${product.name} · Anwen`;
+  const image = productImage(product, 'pdp');
   return {
-    title: `${product.name} · Anwen`,
+    title,
     description: `${product.meta} — ${product.description}`,
+    alternates: { canonical: `/produto/${product.slug}` },
+    openGraph: {
+      title,
+      description: product.meta,
+      url: `/produto/${product.slug}`,
+      type: 'website',
+      images: [{ url: image, width: 1200, height: 1600, alt: product.name }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: product.meta,
+      images: [image],
+    },
   };
 }
 

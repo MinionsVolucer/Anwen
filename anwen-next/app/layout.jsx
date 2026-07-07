@@ -6,6 +6,7 @@ import PageTransition from './components/PageTransition';
 import CartDrawer from './components/CartDrawer';
 import CookieConsent from './components/CookieConsent';
 import { CartProvider } from './lib/cart-context';
+import { SITE_URL } from './lib/site';
 
 const sora = Sora({
   subsets: ['latin'],
@@ -15,13 +16,23 @@ const sora = Sora({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Anwen · quietly feminine',
   description:
     'Anwen — moda feminina premium minimalista. Romantismo moderno em peças atemporais para mulheres que entendem que o verdadeiro luxo é silencioso.',
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'Anwen · quietly feminine',
     description: 'Vestir-se de feminilidade.',
+    url: '/',
+    siteName: 'Anwen',
+    locale: 'pt_BR',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Anwen · quietly feminine',
+    description: 'Vestir-se de feminilidade.',
   },
 };
 
@@ -34,10 +45,11 @@ export default function RootLayout({ children }) {
     <html lang="pt-BR" className={sora.variable} suppressHydrationWarning>
       <body>
         <CartProvider>
+          <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
           <PageTransition />
           <div className="page-content">
             <Header />
-            <main>{children}</main>
+            <main id="conteudo">{children}</main>
             <Footer />
           </div>
           <CartDrawer />

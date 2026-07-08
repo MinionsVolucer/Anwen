@@ -164,7 +164,11 @@ p { max-width: 60ch; }
 
 .nav-inner {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  /* minmax(0,1fr) garante colunas laterais IGUAIS mesmo com nav-left/right
+     de larguras diferentes — assim a logo (coluna central) fica sempre no
+     centro exato. Com "1fr" (= minmax(auto,1fr)) a coluna mais larga
+     empurrava a logo para o lado. */
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: var(--space-md);
   max-width: var(--container);
